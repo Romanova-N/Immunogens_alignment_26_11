@@ -1,0 +1,144 @@
+# =====================================================================
+# Data, results, logs: never in git. Folders are kept via .gitkeep.
+# =====================================================================
+/data/raw/*
+!/data/raw/.gitkeep
+/data/interim/*
+!/data/interim/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+!/data/README.md
+
+/results/**
+!/results/**/
+!/results/**/.gitkeep
+
+/logs/*
+!/logs/.gitkeep
+
+# Notebook HTML exports contain outputs (remove this line to publish them at the end)
+/notebooks/*.html
+
+# =====================================================================
+# Private and machine-specific files
+# =====================================================================
+*.private.*
+!*.private.example.*
+CLAUDE.local.md
+.claude/settings.local.json
+refs.env
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets*.yaml
+secrets*.yml
+*.token
+
+# =====================================================================
+# Heavy bioinformatics formats, wherever they are.
+# Remove a pattern only after deciding that git is the right place for that file type.
+# =====================================================================
+# single-cell objects
+*.h5ad
+*.h5
+*.h5mu
+*.h5seurat
+*.loom
+*.zarr/
+*.mtx
+*.mtx.gz
+*.rds
+*.RData
+*.rda
+*.qs
+# reads and alignments
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.cram
+*.crai
+*.sam
+# sequences and annotations
+*.fa
+*.fa.gz
+*.fasta
+*.fasta.gz
+*.fna
+*.fna.gz
+*.faa
+*.gtf
+*.gtf.gz
+*.gff
+*.gff.gz
+*.gff3
+*.gff3.gz
+*.mpi
+# variants and tracks
+*.vcf
+*.vcf.gz
+*.bcf
+*.tbi
+*.csi
+*.bigwig
+*.bigWig
+*.bw
+*.bed.gz
+# archives
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.gz
+# spreadsheets with data (the antibody table lives in data/raw/)
+*.xlsx
+
+# =====================================================================
+# Python and Jupyter
+# =====================================================================
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+
+# =====================================================================
+# R and RStudio
+# =====================================================================
+.Rhistory
+.Rapp.history
+.Ruserdata
+.Rproj.user/
+renv/library/
+renv/staging/
+*_files/
+*_cache/
+
+# =====================================================================
+# Workflow engines
+# =====================================================================
+.snakemake/
+.nextflow/
+.nextflow.log*
+work/
+
+# =====================================================================
+# OS and editors
+# =====================================================================
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/

@@ -1,0 +1,25 @@
+# Analysis parameters. Notebooks read them with load_params(); never hard-code these values.
+
+threads: 8                         # for miniprot, BLAST and MAFFT
+
+# step 01: genomes
+ncbi_include: genome,gtf,gff3       # what `datasets download` fetches for a chosen accession
+
+# step 02: immunogen input
+immunogen_file: data/raw/Antibodies.xlsx
+immunogen_sheet: Immunogens_mono    # Immunogens_mono or Immunogens_poly; results go to mono/ or poly/
+
+# step 02: finding candidates
+blast_evalue: 1.0e-10
+blast_max_target_seqs: 5            # candidates per reference and species (annotated species)
+miniprot_outn: 5                    # candidates per reference (species without annotation)
+min_epitope_seq_len: 8              # shorter letter runs in the epitope cell are not treated as a sequence
+
+# step 02: pairwise identity plot
+identity_window: 15                 # residues in the sliding identity window
+gap_open: -10                       # global alignment, BLOSUM62
+gap_extend: -0.5
+
+# step 02: MSA plot
+msa_wrap_length: 80                 # residues per row in the MSA figure
+epitope_marker: ">"                 # marker at both edges of the epitope region

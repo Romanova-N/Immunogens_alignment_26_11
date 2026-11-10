@@ -1,0 +1,29 @@
+# Checks that run automatically before every commit.
+# Set up once per copy of the repository:  pre-commit install
+# Run by hand on all files:                 pre-commit run --all-files
+#
+# Notebook outputs are stripped by the nbstripout git filter (`nbstripout --install`),
+# NOT by a pre-commit hook: the hook would also delete outputs from your local notebooks.
+
+minimum_pre_commit_version: "3.7.0"
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files   # blocks files over 1 MB (data that slipped past .gitignore)
+        args: [--maxkb=1000]
+      - id: detect-private-key        # blocks SSH and other private keys
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.9
+    hooks:
+      - id: ruff-check                # common Python errors
+        args: [--fix]
+      - id: ruff-format               # consistent Python formatting

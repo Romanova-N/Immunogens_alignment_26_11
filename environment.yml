@@ -1,0 +1,29 @@
+name: croc_orthologs
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  # analysis
+  - numpy
+  - pandas
+  - matplotlib
+  - biopython          # FASTA reading, pairwise alignment
+  - openpyxl           # pandas needs it to read the .xlsx antibody table
+  - pyyaml             # reads config/params.yaml
+  - requests           # UniProt downloads
+  - pymsaviz           # MSA figures (user request)
+  # command-line tools
+  - ncbi-datasets-cli  # NCBI genome summaries and downloads
+  - miniprot           # protein-to-genome alignment for species without annotation
+  - gffread            # protein sequences from genome + GTF/GFF
+  - blast              # forward and reciprocal BLAST
+  - mafft              # multiple sequence alignment for pyMSAviz
+  # notebooks and project tooling
+  - jupyterlab
+  - ipykernel
+  - nbconvert
+  - nbstripout
+  - pre-commit
+  - ruff
+  - session-info
