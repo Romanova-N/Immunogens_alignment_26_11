@@ -5,9 +5,14 @@ Reference files outside the project are read from ~/refs.env (or the file in $RE
 """
 
 import os
+import sys
 from pathlib import Path
 
 import yaml
+
+# A Jupyter kernel doesn't activate its conda environment, so the environment's tools (datasets, miniprot, ...)
+# are not on PATH. Put the environment's bin/ folder first.
+os.environ["PATH"] = str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"]
 
 ROOT = Path(__file__).resolve().parents[1]
 
