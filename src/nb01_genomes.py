@@ -65,24 +65,26 @@ def ncbi_assemblies(species, log_path):
 
 
 def find_genome_files(folder):
-    """Find the genome FASTA and the annotation (GTF preferred, else GFF3) in an unzipped NCBI download.
+    """Find the genome FASTA, the annotation (GTF preferred, else GFF3) and protein.faa in an unzipped NCBI download.
 
-    Returns (genome_path, annotation_path); annotation_path is None if the assembly has no annotation.
+    Returns (genome_path, annotation_path, proteins_path); the last two are None if NCBI has no annotation.
 
     Used in: 01_genomes.ipynb
     """
     folder = Path(folder)
-    genomes = sorted(folder.rglob("*_genomic.fna"))
+    # cds_from_genomic.fna and rna.fna are not the genome
+    genomes = [path for path in sorted(folder.rglob("*_genomic.fna")) if not path.name.startswith("cds_from")]
     if not genomes:
-        raise FileNotFoundError(f"No *_genomic.fna in {folder}")
+        raise FileNotFoundError(f"No genome *_genomic.fna in {folder}")
     gtf = sorted(folder.rglob("*.gtf"))
     gff = sorted(folder.rglob("*.gff"))
     annotation = gtf[0] if gtf else (gff[0] if gff else None)
-    return genomes[0], annotation
+    proteins = sorted(folder.rglob("protein.faa"))
+    return genomes[0], annotation, (proteins[0] if proteins else None)
 
 
 def download_genome(accession, out_dir, include, log_path):
-    """Download an NCBI assembly into out_dir (skipped if already there); return (genome_path, annotation_path).
+    """Download an NCBI assembly into out_dir (skipped if already there); return the paths from find_genome_files.
 
     If NCBI refuses the annotation files, the genome is downloaded alone.
 

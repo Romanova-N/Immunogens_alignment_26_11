@@ -3,6 +3,12 @@
 # code:       short name used in file names (optional; made from the name if empty)
 # accession:  NCBI assembly to download (optional; fill in after looking at 01_genomes.ipynb)
 # genome:     genome FASTA you already have: $VAR from refs.env or a path relative to the project (optional)
-# annotation: GTF/GFF for that genome, same format as genome (optional; empty = use miniprot)
-species	code	accession	genome	annotation
-Crocodylus rhombifer	crhom	GCA_038503035.1	$CUBAN_C_GENOME
+# annotation: GTF/GFF for that genome, same format as genome (optional)
+# proteins:   protein FASTA of that annotation, e.g. NCBI protein.faa (optional)
+# Proteins come from: proteins if given, else annotation + gffread, else miniprot on the genome.
+species	code	accession	genome	annotation	proteins
+Crocodylus rhombifer	crhom	GCA_038503035.1	$CUBAN_C_GENOME		
+Acomys cahirinus	acahi	GCA_030555615.1			
+Pleurodeles waltl	pwalt	GCA_026652325.1			
+Mus musculus	mmusc	GCF_000001635.27	$MOUSE_GENOME	$MOUSE_GFF	$MOUSE_PROTEOME
+Homo sapiens	hsapi	GCF_000001405.40	$HUMAN_GENOME	$HUMAN_GFF	$HUMAN_PROTEOME

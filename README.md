@@ -26,6 +26,8 @@ Reference files are read from `~/refs.env` (one per machine). The variables this
    It shows which NCBI assemblies exist, downloads the ones you choose and writes `config/species.tsv`.
 3. Set `immunogen_sheet` in `config/params.yaml` and run `notebooks/02_orthologs.ipynb`.
    Results go to `results/tables/mono/` or `.../poly/` (same for figures). Run again with the other sheet.
+4. Run `notebooks/03_ranking.ipynb`: one ranked Excel per antibody type (`results/tables/<ab>/03_ranking_<ab>.xlsx`)
+   and the plots copied with their rank to `results/figures/<ab>/ranked/`.
 
 ## Layout
 

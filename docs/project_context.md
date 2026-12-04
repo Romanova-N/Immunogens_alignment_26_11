@@ -33,7 +33,7 @@ antibodies, to rank which antibodies are likely to work on crocodile tissue (cry
 
 1. Inventory and download genomes (step 01)
 2. Orthologs, identity to immunogen regions, MSA (step 02)
-3. Rank antibodies by identity in the epitope region (not started)
+3. Rank antibodies: cross-reactivity, then similarity in the epitope, then whole-protein similarity (step 03)
 
 ## Terms and abbreviations
 

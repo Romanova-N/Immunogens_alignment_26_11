@@ -1,2 +1,6 @@
-species	code	accession	genome	annotation
-Crocodylus rhombifer	crhom	GCA_038503035.1	$CUBAN_C_GENOME	
+species	code	accession	genome	annotation	proteins
+Crocodylus rhombifer	crhom	GCA_038503035.1	$CUBAN_C_GENOME		
+Acomys cahirinus	acahi	GCA_030555615.1	data/raw/genomes/acahi_GCA_030555615.1/ncbi_dataset/data/GCA_030555615.1/GCA_030555615.1_ASM3055561v1_genomic.fna		
+Pleurodeles waltl	pwalt	GCA_026652325.1	data/raw/genomes/pwalt_GCA_026652325.1/ncbi_dataset/data/GCA_026652325.1/GCA_026652325.1_ASM2665232v1_genomic.fna	data/raw/genomes/pwalt_GCA_026652325.1/ncbi_dataset/data/GCA_026652325.1/genomic.gtf	data/raw/genomes/pwalt_GCA_026652325.1/ncbi_dataset/data/GCA_026652325.1/protein.faa
+Mus musculus	mmusc	GCF_000001635.27	$MOUSE_GENOME	$MOUSE_GFF	$MOUSE_PROTEOME
+Homo sapiens	hsapi	GCF_000001405.40	$HUMAN_GENOME	$HUMAN_GFF	$HUMAN_PROTEOME

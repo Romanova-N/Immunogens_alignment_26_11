@@ -1,13 +1,13 @@
 # Analysis parameters. Notebooks read them with load_params(); never hard-code these values.
 
-threads: 8                         # for miniprot, BLAST and MAFFT
+threads: 16                         # for miniprot, BLAST and MAFFT
 
 # step 01: genomes
-ncbi_include: genome,gtf,gff3       # what `datasets download` fetches for a chosen accession
+ncbi_include: genome,gtf,gff3,protein   # what `datasets download` fetches for a chosen accession
 
 # step 02: immunogen input
 immunogen_file: data/raw/Antibodies.xlsx
-immunogen_sheet: Immunogens_mono    # Immunogens_mono or Immunogens_poly; results go to mono/ or poly/
+immunogen_sheet: Immunogens_poly    # Immunogens_mono or Immunogens_poly; results go to mono/ or poly/
 
 # step 02: finding candidates
 blast_evalue: 1.0e-10
@@ -22,4 +22,8 @@ gap_extend: -0.5
 
 # step 02: MSA plot
 msa_wrap_length: 80                 # residues per row in the MSA figure
-epitope_marker: ">"                 # marker at both edges of the epitope region
+
+# step 03: ranking
+ranking_metric: identity            # identity (as in the 02 plots) or similarity (BLOSUM62 > 0)
+antibody_sheet: Antibodies          # sheet with the Monoclonal/Polyclonal columns (two header rows)
+cross_reactivity_min: 5             # antibodies with MORE cross-reacting species than this go to the top (level 1)

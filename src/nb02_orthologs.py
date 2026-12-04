@@ -290,9 +290,10 @@ def proteins_from_annotation(genome, annotation, out_faa, log_path):
     run_command(["gffread", str(annotation), "-g", str(genome), "-S", "-y", str(out_faa)], log_path)
 
 
-def transcript_genes(annotation):
-    """Map transcript ID -> annotated gene name from a GTF or GFF3 file ('' if the file has no gene name).
+def annotation_genes(annotation):
+    """Map transcript IDs and protein IDs -> annotated gene name, from a GTF or GFF3 file.
 
+    Transcript IDs match gffread proteins; protein IDs (protein_id on CDS lines) match NCBI protein.faa.
     Used in: 02_orthologs.ipynb
     """
     genes = {}
@@ -301,7 +302,7 @@ def transcript_genes(annotation):
             if line.startswith("#"):
                 continue
             fields = line.rstrip("\n").split("\t")
-            if len(fields) < 9 or fields[2] not in ("transcript", "mRNA"):
+            if len(fields) < 9 or fields[2] not in ("transcript", "mRNA", "CDS"):
                 continue
             attributes = {}
             for item in fields[8].strip().split(";"):
@@ -313,10 +314,13 @@ def transcript_genes(annotation):
                 else:
                     continue
                 attributes[key] = value.strip('"')
-            transcript = attributes.get("transcript_id") or attributes.get("ID")
             gene = attributes.get("gene_name") or attributes.get("gene") or attributes.get("gene_id", "")
-            if transcript:
-                genes[transcript] = gene
+            if fields[2] == "CDS":
+                identifier = attributes.get("protein_id")
+            else:
+                identifier = attributes.get("transcript_id") or attributes.get("ID")
+            if identifier:
+                genes[identifier] = gene
     return genes
 
 
@@ -362,8 +366,14 @@ def run_miniprot(genome, references_faa, index_path, gff_path, params, log_path)
 
     Used in: 02_orthologs.ipynb
     """
+    # target genome indexing
     if not Path(index_path).exists():
-        run_command(["miniprot", "-t", str(params["threads"]), "-d", str(index_path), str(genome)], log_path)
+        # build under a temporary name, so a killed run (e.g. out of memory) never leaves a half-written index behind
+        temporary_index = Path(index_path).with_suffix(".mpi.tmp")
+        run_command(["miniprot", "-t", str(params["threads"]), "-d", str(temporary_index), str(genome)], log_path)
+        temporary_index.rename(index_path)
+
+    # predicting gene coordinates in the target genome
     raw_gff = Path(gff_path).with_suffix(".raw.gff")
     run_command(
         [
@@ -378,11 +388,12 @@ def run_miniprot(genome, references_faa, index_path, gff_path, params, log_path)
         log_path,
         stdout_path=raw_gff,
     )
+
     # gffread stops at miniprot's '##PAF' comment lines, so all comment lines are removed
     with open(raw_gff) as fin, open(gff_path, "w") as fout:
         for line in fin:
             if not line.startswith("#"):
-                fout.write(line)
+                fout.write(line)  # gff file with gene coordinates, CDS, exons
 
 
 def read_miniprot_gff(gff_path, reference_lengths):
@@ -599,13 +610,14 @@ def residue_states(reference_seq, ortholog_seq, global_aligner):
     return np.array(states)
 
 
-def sequence_for_msa(sequence):
-    """Protein sequence ready for MAFFT: trailing stop removed, internal stops ('*' or '.') written as X.
+def clean_protein(sequence):
+    """Protein sequence ready for alignment: trailing stop removed, internal stops ('*', '.') and
+    selenocysteine (U, in NCBI protein.faa) written as X, because BLOSUM62 and MAFFT have no U.
 
     Used in: 02_orthologs.ipynb
     """
     sequence = sequence.rstrip("*.")
-    return sequence.replace("*", "X").replace(".", "X")
+    return sequence.replace("*", "X").replace(".", "X").replace("U", "X")
 
 
 def run_mafft(in_fasta, out_fasta, threads, log_path):
